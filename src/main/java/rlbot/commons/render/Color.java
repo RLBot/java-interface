@@ -155,6 +155,21 @@ public final class Color {
         return altColor ? GRAY : WHITE;
     }
 
+    /**
+     * Linearly mix with another color.
+     * @param amount how much of the other color to mix in.
+     * @param other  the other color
+     * @return the resulting color
+     */
+    public Color mix(float amount, Color other) {
+        return new Color(
+                clamp((int)((1f - amount) * r + amount * other.r)),
+                clamp((int)((1f - amount) * g + amount * other.g)),
+                clamp((int)((1f - amount) * b + amount * other.b)),
+                clamp((int)((1f - amount) * a + amount * other.a))
+        );
+    }
+
     public int getR() {
         return r;
     }
