@@ -58,7 +58,7 @@ public class BotManager extends AgentBaseManager {
     }
 
     @Override
-    void initialize() {
+    protected void initialize() {
         // Create bot processes
         var playerConfs = getMatchConfig().getPlayerConfigurations();
         var info = getTeamInfo();

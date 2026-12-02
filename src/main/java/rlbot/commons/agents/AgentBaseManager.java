@@ -82,7 +82,7 @@ public abstract class AgentBaseManager extends RLBotListenerAdapter {
      * Initialize the agent manager and its agents.
      * Implementers are expected to send {@link SetLoadout} defining bot(s) initial loadout, if relevant.
      */
-    abstract void initialize();
+    protected abstract void initialize();
 
     @Override
     public void onGamePacket(GamePacketT packet) {

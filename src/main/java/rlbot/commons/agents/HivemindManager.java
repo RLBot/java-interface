@@ -52,7 +52,7 @@ public class HivemindManager extends AgentBaseManager {
     }
 
     @Override
-    void initialize() {
+    protected void initialize() {
         // Create hivemind
         var playerConfs = getMatchConfig().getPlayerConfigurations();
         var info = getTeamInfo();

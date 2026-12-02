@@ -45,7 +45,7 @@ public class ScriptManager extends AgentBaseManager {
     }
 
     @Override
-    void initialize() {
+    protected void initialize() {
         var agent = getTeamInfo().getControllables()[0];
         index = (int) agent.getIndex();
         name = getMatchConfig().getScriptConfigurations()[index].getName();
