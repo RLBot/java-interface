@@ -544,55 +544,57 @@ public class RLBotInterface implements Runnable {
      */
     private boolean handleIncomingMsg(CorePacketT packet) {
         CoreMessageUnion msg = packet.getMessage();
-        for (var listener : listeners) {
+        // Shallow clone to avoid concurrency issues if the list of listeners is modified during processing of a packet
+        ArrayList<RLBotListener> ls = (ArrayList<RLBotListener>) listeners.clone();
+        for (var listener : ls) {
             listener.onAnyMessage(packet);
         }
         switch (msg.getType()) {
             case CoreMessage.NONE:
             case CoreMessage.DisconnectSignal:
-                for (var listener : listeners) {
+                for (var listener : ls) {
                     listener.onDisconnect();
                 }
                 return false;
             case CoreMessage.GamePacket:
                 var gp = msg.asGamePacket();
-                for (var listener : listeners) {
+                for (var listener : ls) {
                     listener.onGamePacket(gp);
                 }
                 break;
             case CoreMessage.FieldInfo:
                 var fieldInfo = msg.asFieldInfo();
-                for (var listener : listeners) {
+                for (var listener : ls) {
                     listener.onFieldInfo(fieldInfo);
                 }
                 break;
             case CoreMessage.MatchConfiguration:
                 var config = msg.asMatchConfiguration();
-                for (var listener : listeners) {
+                for (var listener : ls) {
                     listener.onMatchConfig(config);
                 }
                 break;
             case CoreMessage.MatchComm:
                 var comm = msg.asMatchComm();
-                for (var listener : listeners) {
+                for (var listener : ls) {
                     listener.onMatchComms(comm);
                 }
                 break;
             case CoreMessage.BallPrediction:
                 var prediction = msg.asBallPrediction();
-                for (var listener : listeners) {
+                for (var listener : ls) {
                     listener.onBallPrediction(prediction);
                 }
                 break;
             case CoreMessage.ControllableTeamInfo:
                 var teamInfo = msg.asControllableTeamInfo();
-                for (var listener : listeners) {
+                for (var listener : ls) {
                     listener.onControllableTeamInfo(teamInfo);
                 }
                 break;
             case CoreMessage.RenderingStatus:
                 var status = msg.asRenderingStatus();
-                for (var listener : listeners) {
+                for (var listener : ls) {
                     listener.onRenderingStatus(status);
                 }
                 break;
@@ -607,7 +609,7 @@ public class RLBotInterface implements Runnable {
                 break;
             case CoreMessage.PingResponse:
                 var res2 = msg.asPingResponse();
-                for (var listener : listeners) {
+                for (var listener : ls) {
                     listener.onPingResponse(res2);
                 }
                 break;
@@ -734,7 +736,7 @@ public class RLBotInterface implements Runnable {
         msg.setValue(connectionSettings);
         sendFlatbufferMsg(msg);
 
-        for (var listener : listeners) {
+        for (var listener : (ArrayList<RLBotListener>) listeners.clone()) {
             listener.onConnect();
         }
     }
@@ -756,7 +758,7 @@ public class RLBotInterface implements Runnable {
 
         }
 
-        for (var listener : listeners) {
+        for (var listener : (ArrayList<RLBotListener>) listeners.clone()) {
             listener.onDisconnect();
         }
     }
@@ -801,7 +803,7 @@ public class RLBotInterface implements Runnable {
         isConnected = false;
         socket = null;
 
-        for (var listener : listeners) {
+        for (var listener : (ArrayList<RLBotListener>) listeners.clone()) {
             listener.onDisconnect();
         }
     }
